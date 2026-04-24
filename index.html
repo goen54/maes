@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Bebê Sem Recusa | Refeições Sem Choro em 5 Dias</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Vollkorn:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6B4FBB; /* Deep Lavender - Astrology vibe */
+            --primary-light: #9D85E1;
+            --accent: #D4AF37; /* Gold */
+            --bg-warm: #FDF8F5; /* Warm Cream */
+            --text-main: #332D3F;
+            --text-muted: #665E73;
+            --white: #FFFFFF;
+            --shadow-soft: 0 10px 30px rgba(107, 79, 187, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-warm);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .astral-title {
+            font-family: 'Vollkorn', serif;
+            font-weight: 600;
+            color: var(--primary); /* Added global color for titles */
+        }
+
+        .container {
+            max-width: 600px; /* Optimized for mobile layout on desktop too */
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 40px 0; /* Reduced section padding for tighter mobile feel */
+            position: relative;
+        }
+
+        /* Astronomy Accents */
+        .stars-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 2px 2px, var(--primary-light) 1px, transparent 0);
+            background-size: 40px 40px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        /* Bloque 1 */
+        .hero {
+            text-align: center;
+            padding-top: 60px; /* Reduced top padding */
+            padding-bottom: 40px;
+            background: linear-gradient(180deg, #F9F1EF 0%, var(--bg-warm) 100%);
+        }
+
+        .hero h1 {
+            font-size: 24px; /* Smaller headline as requested */
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.3;
+            padding: 0 10px;
+        }
+
+        .hero .subtitle {
+            font-size: 14px; /* Smaller subtitle */
+            color: var(--text-muted);
+            margin-bottom: 30px; /* Reduced margin */
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 16px 28px; /* Tighter padding for button */
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px; /* Slightly smaller button text */
+            box-shadow: 0 10px 25px rgba(107, 79, 187, 0.3);
+            transition: var(--transition);
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        .microcopy {
+            display: block;
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        /* Bloque 2 - Carousel */
+        .carousel-section {
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        .carousel-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: calc(250px * 10);
+            animation: scroll 20s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-250px * 5)); }
+        }
+
+        .carousel-item {
+            width: 230px;
+            height: 320px;
+            margin-right: 20px;
+            background: #F1E9FF;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: var(--primary-light);
+            border: 1px dashed var(--primary-light);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        /* Visual Demonstration List */
+        .demo-list {
+            margin-top: 40px;
+            list-style: none;
+        }
+
+        .demo-list li {
+            background: var(--white);
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 15px;
+        }
+
+        .demo-list li::before {
+            content: '✔';
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        /* Bloque 3 - Benefits */
+        .benefits-section {
+            background: #F9F1EF;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 26px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            padding: 20px; /* Reduced card padding */
+            border-radius: 16px; /* Slightly tighter radius */
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .benefit-card h4 {
+            font-size: 16px; /* Smaller benefit title */
+            margin-bottom: 8px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .benefit-card p {
+            font-size: 13px; /* Slightly smaller text */
+            color: var(--text-muted);
+        }
+
+        .astral-accent {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Bloque 5 - Ideal For */
+        .ideal-for {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .ideal-for h2 {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .ideal-item {
+            margin-bottom: 30px;
+            border-left: 2px solid var(--accent);
+            padding-left: 20px;
+        }
+
+        .ideal-item h4 {
+            font-size: 17px;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        .ideal-item p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Bloque 9 - Pricing */
+        .pricing {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .plan-card.recommended {
+            border-color: var(--primary-light);
+            position: relative;
+        }
+
+        .tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-light);
+            color: white;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-size: 28px; /* Smaller price */
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .price span {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        /* FAQ - Bloque 11 */
+        details {
+            background: var(--white);
+            margin-bottom: 12px;
+            border-radius: 12px;
+            padding: 5px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        summary {
+            padding: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        summary::after {
+            content: '＋';
+            color: var(--primary-light);
+        }
+
+        details[open] summary::after {
+            content: '－';
+        }
+
+        .faq-content {
+            padding: 0 15px 15px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background: #EFE8F9;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .legal-notice {
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            font-size: 10px;
+            text-align: justify;
+        }
+
+        /* Proof Social */
+        .social-proof {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .proof-img {
+            aspect-ratio: 1;
+            background: #eee;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 12px;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Image Placeholders with specific colors */
+        .carousel-item:nth-child(odd) { background-color: #FDF1FF; }
+        .carousel-item:nth-child(even) { background-color: #F1F5FF; }
+
+        .moon-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            opacity: 0.1;
+            width: 40px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- BLOCO 1 — VENDA IMEDIATA -->
+    <section class="hero stars-bg">
+        <div class="container">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <h1>Como fazer seu bebê aceitar a comida novamente em poucos dias — mesmo que hoje ele vire o rosto, feche a boca ou rejeite tudo</h1>
+            <p class="subtitle">Descubra como aplicar o Método das Refeições Sem Choro em 5 Dias, usado por mães reais para sair do ciclo da recusa alimentar e transformar as refeições em momentos leves e tranquilos</p>
+            
+            <a href="#planos" class="cta-button">Quero meu bebê comendo sem recusa</a>
+            <span class="microcopy">Acesso imediato • Aplicação simples • Sem precisar forçar seu bebê</span>
+        </div>
+    </section>
+
+    <!-- BLOCO 2 — DEMONSTRATIVO -->
+    <section class="carousel-section">
+        <div class="container section-header">
+            <h2>Veja exatamente como funciona o Método Bebê Sem Recusa na prática</h2>
+        </div>
+        
+        <div class="carousel-track">
+            <!-- 10 items for seamless loop 5+5 -->
+            <div class="carousel-item">Plate Image 1</div>
+            <div class="carousel-item">Happy Baby 1</div>
+            <div class="carousel-item">Method Overview</div>
+            <div class="carousel-item">Menu Plan</div>
+            <div class="carousel-item">Result Success</div>
+            <!-- Repeat -->
+            <div class="carousel-item">Plate Image 1</div>
+            <div class="carousel-item">Happy Baby 1</div>
+            <div class="carousel-item">Method Overview</div>
+            <div class="carousel-item">Menu Plan</div>
+            <div class="carousel-item">Result Success</div>
+        </div>
+
+        <div class="container" style="margin-top: 40px;">
+            <p style="text-align:center; font-style: italic; color: var(--text-muted); margin-bottom: 20px;">Dentro do método, você vai encontrar:</p>
+            <ul class="demo-list">
+                <li>Plano do Dia 1 ao Dia 5 (explicado de forma simples)</li>
+                <li>O que fazer em cada refeição</li>
+                <li>Como agir quando o bebê rejeita</li>
+                <li>Ajustes práticos para cada situação</li>
+                <li>Orientações claras, sem termos difíceis</li>
+            </ul>
+            <p style="text-align:center; margin-top: 25px; font-weight: 300;">É como ter alguém te guiando exatamente no que fazer… <br><strong>sem dúvida… sem insegurança…</strong></p>
+        </div>
+    </section>
+
+    <!-- BLOCO 3 — BENEFÍCIOS DO PRODUTO -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que muda quando seu bebê começa a aceitar a comida naturalmente</h2>
+                <p>Não é só sobre comer… é sobre como tudo fica mais leve dentro da sua rotina</p>
+            </div>
+
+            <p style="margin-bottom: 25px; text-align: center;">Quando o ciclo da recusa alimentar começa a ser quebrado…<br>você sente a diferença rápido. E não só no prato — mas no seu dia inteiro.</p>
+
+            <div class="benefit-card">
+                <h4><span class="astral-accent"></span> Seu bebê começa a aceitar melhor os alimentos</h4>
+                <p>Mesmo que hoje ele rejeite tudo, você passa a ver pequenas evoluções que trazem alívio imediato.</p>
+            </div>
+            
+            <div class="benefit-card">
+                <h4><span class="astral-accent"></span> As refeições deixam de ser um momento de tensão</h4>
+                <p>Sem choro, sem resistência… e sem aquela ansiedade antes de cada refeição.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4><span class="astral-accent"></span> Você para de se sentir perdida</h4>
+                <p>Em vez de tentar mil coisas sem saber o que fazer… você tem um caminho claro e seguro.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4><span class="astral-accent"></span> A culpa começa a diminuir</h4>
+                <p>Porque você entende que o problema não era você… nem seu bebê.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4><span class="astral-accent"></span> Mais tranquilidade sobre o desenvolvimento do seu filho</h4>
+                <p>Aquela preocupação constante com alimentação vai embora aos poucos.</p>
+            </div>
+
+            <div class="benefit-card">
+                <h4><span class="astral-accent"></span> Você volta a viver as refeições com leveza</h4>
+                <p>Sem pressão, sem medo… apenas um momento natural entre você e seu bebê.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.5); border-radius: 15px;">
+                <p style="font-family: 'Vollkorn', serif; font-size: 18px; line-height: 1.4; color: var(--primary);">
+                    Talvez o que você mais queira agora…<br>não é só que ele coma.<br><strong>É sentir que está tudo bem.</strong><br>E é exatamente isso que esse método te devolve.
+                </p>
+                <div style="margin-top: 25px;">
+                    <a href="#planos" class="cta-button">Quero essa tranquilidade para mim</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCO 4 — URGÊNCIA -->
+    <section>
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 28px; line-height: 1.2; color: var(--primary);">Se você continuar tentando do mesmo jeito… seu bebê vai continuar rejeitando</h2>
+            <p style="color: var(--text-muted); margin: 20px 0 30px;">O ciclo da recusa alimentar não melhora sozinho — ele só muda quando você muda a forma de agir</p>
+            <a href="#planos" class="cta-button">Quero que meu bebê pare de rejeitar comida</a>
+            <span class="microcopy">Acesso imediato • Comece hoje • Sem precisar forçar</span>
+        </div>
+    </section>
+
+    <!-- BLOCO 5 — IDEAL PARA VOCÊ -->
+    <section class="ideal-for">
+        <div class="container">
+            <h2>Esse método é para você que…</h2>
+            
+            <div class="ideal-item">
+                <h4>Quer que seu bebê volte a comer sem choro e sem resistência</h4>
+                <p>Você não aguenta mais ver seu filho recusando tudo e transformando cada refeição em um momento difícil.</p>
+            </div>
+
+            <div class="ideal-item">
+                <h4>Já tentou de tudo… mas nada parece funcionar</h4>
+                <p>Mudou alimentos, horários, formas de oferecer… e mesmo assim ele continua rejeitando.</p>
+            </div>
+
+            <div class="ideal-item">
+                <h4>Tem medo de que seu bebê não esteja se alimentando bem</h4>
+                <p>E isso fica na sua cabeça o tempo todo, gerando preocupação e insegurança.</p>
+            </div>
+
+            <div class="ideal-item">
+                <h4>Não quer forçar seu bebê, mas também não sabe o que fazer</h4>
+                <p>Você quer fazer o certo… só precisa de um caminho claro e seguro.</p>
+            </div>
+
+            <div class="ideal-item">
+                <h4>Quer transformar as refeições em momentos leves novamente</h4>
+                <p>Sem estresse, sem choro… apenas algo natural entre você e seu bebê.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCO 6 — PROVA SOCIAL -->
+    <section>
+        <div class="container section-header">
+            <h2>Mães que já estão colhendo os resultados</h2>
+            <div class="social-proof">
+                <div class="proof-img" style="background-color: #EEEFF1;">Feedback Mãe 1</div>
+                <div class="proof-img" style="background-color: #EFF1EE;">Feedback Mãe 2</div>
+                <div class="proof-img" style="background-color: #F1EEEF;">Feedback Mãe 3</div>
+                <div class="proof-img" style="background-color: #F1EEF1;">Feedback Mãe 4</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCO 7 — TUDO O QUE VOCÊ VAI RECEBER -->
+    <section style="background: #FDF8F5;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Veja tudo o que você vai receber ao acessar o Método Bebê Sem Recusa</h2>
+                <p>Um plano simples, direto e aplicável para transformar a alimentação do seu bebê em poucos dias</p>
+            </div>
+
+            <div style="background: white; padding: 30px; border-radius: 30px; box-shadow: var(--shadow-soft);">
+                <p style="font-weight: 600; margin-bottom: 20px; color: var(--primary);">Ao garantir seu acesso, você recebe:</p>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 15px; font-size: 14px;"><strong>✔ Plano prático de 5 dias:</strong> Você vai saber exatamente o que fazer em cada dia, sem precisar pensar ou improvisar</li>
+                    <li style="margin-bottom: 15px; font-size: 14px;"><strong>✔ Organização das refeições:</strong> Orientações claras para cada refeição, evitando erros que aumentam a rejeição</li>
+                    <li style="margin-bottom: 15px; font-size: 14px;"><strong>✔ Sequência progressiva de aceitação:</strong> Um processo estruturado que reduz a resistência do bebê de forma natural</li>
+                    <li style="margin-bottom: 15px; font-size: 14px;"><strong>✔ Como agir nos momentos de recusa:</strong> Saiba exatamente o que fazer quando seu bebê fecha a boca ou vira o rosto</li>
+                    <li style="margin-bottom: 15px; font-size: 14px;"><strong>✔ Ajustes simples:</strong> Você aprende a adaptar sem sair do método, respeitando o ritmo dele</li>
+                    <li style="margin-bottom: 15px; font-size: 14px;"><strong>✔ Instruções diretas:</strong> Tudo explicado de forma simples, prática e fácil de aplicar no dia a dia</li>
+                </ul>
+                <div style="margin-top: 30px; text-align: center; padding-top: 20px; border-top: 1px solid #eee;">
+                    <p style="font-style: italic;">É como sair do “não sei mais o que fazer”… para ter um caminho claro em cada refeição</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#planos" class="cta-button">Quero acesso ao Método Bebê Sem Recusa</a>
+                <span class="microcopy">Acesso imediato • Aplicação simples • Sem precisar forçar</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCO 8 — BÔNUS -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <h2>Além do método completo, você também recebe esses bônus exclusivos</h2>
+                <p>Ferramentas práticas para acelerar os resultados e evitar os erros mais comuns</p>
+            </div>
+
+            <div class="benefit-card">
+                <span style="color: var(--accent); font-weight: 700; font-size: 12px; text-transform: uppercase;">#1 – BÔNUS HOJE!</span>
+                <h4 style="margin: 5px 0;">Checklist Diário de Execução</h4>
+                <p>Um guia simples para você acompanhar exatamente o que precisa fazer em cada dia, garantindo resultado mais rápido</p>
+            </div>
+
+            <div class="benefit-card">
+                <span style="color: var(--accent); font-weight: 700; font-size: 12px; text-transform: uppercase;">#2 – BÔNUS HOJE!</span>
+                <h4 style="margin: 5px 0;">Guia Rápido: Erros que Pioram a Recusa</h4>
+                <p>Descubra os erros mais comuns que fazem o bebê rejeitar ainda mais a comida — e como evitá-los imediatamente</p>
+            </div>
+
+            <div class="benefit-card">
+                <span style="color: var(--accent); font-weight: 700; font-size: 12px; text-transform: uppercase;">#3 – BÔNUS HOJE!</span>
+                <h4 style="margin: 5px 0;">Aula: Alimentos que Aumentam a Aceitação</h4>
+                <p>Saiba quais alimentos facilitam a aceitação e como usá-los de forma estratégica nas refeições</p>
+            </div>
+
+            <div class="benefit-card">
+                <span style="color: var(--accent); font-weight: 700; font-size: 12px; text-transform: uppercase;">#4 – BÔNUS HOJE!</span>
+                <h4 style="margin: 5px 0;">Plano de Emergência</h4>
+                <p>Um passo a passo para aqueles dias mais difíceis, quando o bebê simplesmente não quer comer nada</p>
+            </div>
+
+            <div class="benefit-card">
+                <span style="color: var(--accent); font-weight: 700; font-size: 12px; text-transform: uppercase;">#5 – BÔNUS HOJE!</span>
+                <h4 style="margin: 5px 0;">Comunidade no WhatsApp</h4>
+                <p>Um espaço com outras mães vivendo a mesma fase, onde você recebe apoio e orientações contínuas</p>
+            </div>
+
+            <p style="text-align: center; margin-top: 30px; font-weight: 500;">Tudo isso foi pensado para uma coisa:<br>👉 Te dar segurança e evitar que você volte a ficar perdida</p>
+        </div>
+    </section>
+
+    <!-- BLOCO 9 — OFERTA E VALORES -->
+    <section id="planos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Escolha como você quer acessar o Método Bebê Sem Recusa</h2>
+                <p>Um investimento simples para transformar as refeições do seu bebê em poucos dias</p>
+            </div>
+
+            <div class="pricing">
+                <!-- Plano 1 -->
+                <div class="plan-card">
+                    <h3 style="color: var(--text-muted);">Plano Básico</h3>
+                    <p style="font-size: 14px; margin-top: 10px;">Acesso ao Método Principal</p>
+                    <div class="price"><span>R$</span> 17,90</div>
+                    <a href="#" class="cta-button" style="background: #999; box-shadow: none;">Quero o plano básico</a>
+                </div>
+
+                <!-- Plano 2 -->
+                <div class="plan-card recommended">
+                    <div class="tag">Mais Completo</div>
+                    <h3>Acesso Completo</h3>
+                    <p style="font-size: 14px; margin-top: 10px;">Método + Todos os Bônus + Comunidade</p>
+                    <div class="price"><span>R$</span> 27,90</div>
+                    <a href="#" class="cta-button">Quero acesso completo</a>
+                    <p class="microcopy">Acesso imediato • Pagamento seguro</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 14px; color: var(--text-muted);">Por menos do que você gastaria em uma única tentativa frustrada…<br><strong>você pode ter um método claro para resolver isso de vez</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCO 10 — GARANTIA -->
+    <section style="background: white;">
+        <div class="container" style="text-align: center;">
+            <div style="background: #FDF8F5; padding: 40px 30px; border-radius: 30px; border: 1px solid #F1E9FF;">
+                <h2 style="color: var(--primary);">Você não corre nenhum risco ao testar o método</h2>
+                <p style="color: var(--text-muted); margin: 15px 0 25px;">Se não fizer sentido pra você, basta pedir — simples assim</p>
+                
+                <p style="font-size: 14px; line-height: 1.8; margin-bottom: 25px;">
+                    Você pode acessar o método, aplicar com calma… E ver por conta própria como ele funciona na sua rotina.<br> 
+                    Se por qualquer motivo você sentir que não é para você, ou que não ajudou como esperava…<br>
+                    <strong>👉 É só pedir o reembolso. Sem burocracia. Sem perguntas complicadas.</strong>
+                </p>
+
+                <p style="font-weight: 600; color: var(--primary); margin-bottom: 30px;">O risco não está em testar… Está em continuar vivendo refeições difíceis sem tentar uma solução clara</p>
+                
+                <a href="#planos" class="cta-button">Quero testar sem risco</a>
+                <span class="microcopy">Garantia incondicional • Compra segura • Risco zero</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOCO 11 — FAQ -->
+    <section>
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px; color: var(--primary);">Ainda com dúvidas? Veja as respostas abaixo</h2>
+            
+            <details>
+                <summary>Esse método funciona para qualquer tipo de alimentação?</summary>
+                <div class="faq-content">Sim. O método foi pensado para funcionar com papinha, BLW ou alimentação mista, respeitando a forma que você já utiliza.</div>
+            </details>
+
+            <details>
+                <summary>E se meu bebê rejeita absolutamente tudo?</summary>
+                <div class="faq-content">Mesmo nesses casos, o método foi estruturado exatamente para reduzir a rejeição aos poucos, sem forçar e respeitando o ritmo do bebê.</div>
+            </details>
+
+            <details>
+                <summary>Em quanto tempo começo a ver resultados?</summary>
+                <div class="faq-content">Muitas mães relatam mudanças já nos primeiros dias, com evolução progressiva ao longo da aplicação do método.</div>
+            </details>
+
+            <details>
+                <summary>Vou precisar forçar meu bebê a comer?</summary>
+                <div class="faq-content">Não. O método é justamente o oposto disso — ele foi criado para reduzir a resistência sem pressão.</div>
+            </details>
+
+            <details>
+                <summary>É difícil de aplicar na rotina?</summary>
+                <div class="faq-content">Não. O método é simples, direto e pensado para a rotina real de uma mãe, sem complicação.</div>
+            </details>
+
+            <details>
+                <summary>Como recebo o acesso ao conteúdo?</summary>
+                <div class="faq-content">Assim que o pagamento for confirmado, você recebe acesso imediato no seu e-mail.</div>
+            </details>
+        </div>
+    </section>
+
+    <!-- BLOCO 12 — RODAPÉ -->
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 15px;">Este produto não substitui o acompanhamento de profissionais de saúde. Em caso de dúvidas específicas sobre a alimentação do seu bebê, procure orientação de um pediatra ou nutricionista.</p>
+            <p>Os resultados podem variar de acordo com cada bebê, respeitando seu ritmo e individualidade.</p>
+            
+            <div class="legal-notice">
+                Todos os direitos sobre a obra “Método Bebê Sem Recusa” são reservados ao Método Bebê Sem Recusa, nos termos da Lei nº 9.610/98 (Lei de Direitos Autorais). A reprodução não autorizada desta publicação, no todo ou em parte, por quaisquer meios, constitui violação dos direitos autorais (Art. 184 do Código Penal e Lei 9.610/98), sujeitando os infratores às sanções civis e criminais previstas na legislação aplicável.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
